@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Akintayo - AI Design Detection Portfolio</title>
+<meta name="claude:search" content="Visual portfolio for Joseph Akintayo, applying for a senior design role that detects AI-generated design. Shows a work gallery of graphic design, flyer and social post projects, design review walkthroughs, services, review process and contact details. Clean, modern single-page layout.">
+<style>
+  :root { --ink: #111318; --muted: #5d6474; --line: #e6e8ed; --bg: #ffffff; --soft: #f5f6f8; --accent: #3a5bd9; --accent-2: #8a5cf6; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; font-family: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  nav.top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
+  nav.top ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  nav.top a { text-decoration: none; color: var(--muted); }
+  nav.top a:hover { color: var(--ink); }
+
+  .hero { padding: 96px 0 88px; background: linear-gradient(180deg, #f7f8fc 0%, #ffffff 100%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 18px; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.03; margin: 0 0 22px; letter-spacing: -.03em; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 560px; margin: 0 0 34px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { opacity: .85; }
+  .photo-slot { position: relative; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; margin-left: auto; border-radius: 24px; overflow: hidden; background: var(--soft); box-shadow: 0 30px 60px -30px rgba(58,91,217,.5); }
+  .photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-stats { display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap; }
+  .hero-stats div strong { display: block; font-size: 30px; letter-spacing: -.02em; }
+  .hero-stats div span { font-size: 14px; color: var(--muted); }
+
+  section { padding: 96px 0; }
+  section.alt { background: var(--soft); }
+  .label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 12px; }
+  h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.02em; margin: 0 0 14px; line-height: 1.1; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 48px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .work { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .work:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(17,19,24,.35); }
+  .thumb { aspect-ratio: 1 / 1; position: relative; overflow: hidden; background: var(--soft); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .work .body { padding: 22px 24px 26px; }
+  .cat { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 6px; }
+  .work h3 { margin: 0 0 8px; font-size: 19px; color: var(--ink); }
+  .work p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .cases { display: grid; gap: 28px; }
+  .case { border: 1px solid var(--line); border-radius: 22px; padding: 36px; background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .case img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  .case h3 { font-size: 26px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .case .meta { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  .case p { font-size: 16px; margin: 0 0 14px; }
+  .case ul { margin: 0; padding-left: 20px; font-size: 15px; color: var(--muted); }
+  .case li { margin-bottom: 6px; }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service { background: #fff; border-radius: 18px; padding: 28px; border: 1px solid var(--line); }
+  .service .num { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+  .service h3 { margin: 10px 0 10px; font-size: 20px; }
+  .service p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: p; border-top: 1px solid var(--line); }
+  .process div { padding: 28px 24px 0 0; }
+  .process div b { display: block; font-size: 15px; margin-bottom: 8px; }
+  .process div span { color: var(--muted); font-size: 15px; }
+  .process div::before { counter-increment: p; content: "0" counter(p); display: block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+
+  .contact { background: var(--ink); color: #fff; border-radius: 28px; padding: 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #c4c9d4; margin: 0; font-size: 17px; }
+  .contact .links { display: grid; gap: 14px; }
+  .contact .links a { display: block; padding: 16px 20px; border-radius: 14px; background: rgba(255,255,255,.08); text-decoration: none; font-weight: 600; }
+  .contact .links a:hover { background: rgba(255,255,255,.16); }
+  .contact .links small { display: block; color: #aab1bf; font-weight: 400; font-size: 13px; }
+
+  footer { padding: 36px 0; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .case, .contact { grid-template-columns: 1fr; }
+    .photo-slot { margin: 0; max-width: 320px; }
+    .gallery, .services { grid-template-columns: 1fr 1fr; }
+    .process { grid-template-columns: 1fr 1fr; }
+    nav.top ul li:not(:last-child) { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 64px 0; }
+    .gallery, .services, .process { grid-template-columns: 1fr; }
+    .case { padding: 24px; }
+    .contact { padding: 36px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Joseph Akintayo</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#cases">Case studies</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Senior Designer &amp; Art Director &middot; AI Design Detection</p>
+      <h1>I catch what AI gets wrong, before your audience does.</h1>
+      <p class="lede">Six years of AI video production, data annotation and client delivery. I review generated design against the brief, find the errors, and fix them until the work is ready to ship.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">View selected work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>4.9 / 5</strong><span>Client rating, 50+ projects</span></div>
+        <div><strong>53</strong><span>Finished AI pieces, seven formats</span></div>
+        <div><strong>5 yrs</strong><span>AI training and annotation</span></div>
+      </div>
+    </div>
+    <div class="photo-slot">
+      <img src="headshot.jpg" alt="Portrait of Joseph Akintayo">
+    </div>
+  </div>
+</header>
+
+<section id="work" class="alt">
+  <div class="wrap">
+    <p class="label">Selected work</p>
+    <h2>Design projects for clients</h2>
+    <p class="sub">Flyers, social posts, ads and covers across real estate, fashion, food and education.</p>
+    <div class="gallery">
+      <a class="work" href="#cases">
+        <div class="thumb"><img src="myrad-estate.jpg" alt="Myrad Estate property flyer"></div>
+        <div class="body">
+          <p class="cat">Real estate &middot; Flyer</p>
+          <h3>Myrad Estate flyer</h3>
+          <p>Price, location and contact details arranged for quick reading.</p>
+        </div>
+      </a>
+      <a class="work" href="#cases">
+        <div class="thumb"><img src="johnny-foods.jpg" alt="Johnny Foods burger promotion"></div>
+        <div class="body">
+          <p class="cat">Food &middot; Promotion</p>
+          <h3>Johnny Foods promotion</h3>
+          <p>High-contrast promo layout built around the product photo.</p>
+        </div>
+      </a>
+      <a class="work" href="#cases">
+        <div class="thumb"><img src="myrad-collection.jpg" alt="Myrad Collection menswear advert"></div>
+        <div class="body">
+          <p class="cat">Fashion &middot; Advert</p>
+          <h3>Myrad Collection advert</h3>
+          <p>Product-led layout with a clear call to action and contact line.</p>
+        </div>
+      </a>
+      <a class="work" href="#cases">
+        <div class="thumb"><img src="design-workshop.jpg" alt="Design Workshop Masterclass cover"></div>
+        <div class="body">
+          <p class="cat">Education &middot; Cover</p>
+          <h3>Design Workshop cover</h3>
+          <p>Illustrated cover for a graphic design masterclass.</p>
+        </div>
+      </a>
+      <a class="work" href="#cases">
+        <div class="thumb"><img src="red-welcome.jpg" alt="Welcome to March social post"></div>
+        <div class="body">
+          <p class="cat">Social &middot; Post</p>
+          <h3>Monthly welcome post</h3>
+          <p>Bold headline and brand colour block for a social feed.</p>
+        </div>
+      </a>
+      <a class="work" href="#cases">
+        <div class="thumb"><img src="balloon.jpg" alt="Hot air balloon project cover"></div>
+        <div class="body">
+          <p class="cat">Concept &middot; Cover</p>
+          <h3>Balloon project</h3>
+          <p>Type-over-image treatment with a repeated headline pattern.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <p class="label">Design reviews</p>
+    <h2>Walkthroughs of two projects</h2>
+    <p class="sub">What I check when I review a design before it ships, shown on two of the projects above.</p>
+
+    <div class="cases">
+      <article class="case">
+        <img src="myrad-estate.jpg" alt="Myrad Estate flyer">
+        <div>
+          <h3>Myrad Estate flyer</h3>
+          <p class="meta">Real estate &middot; Print and social</p>
+          <p>The flyer puts the headline, the price and the location in the first read. The price block and the contact line are the two things a buyer needs, so they sit in high-contrast panels that stay legible at phone size.</p>
+          <ul>
+            <li>Hierarchy: headline, price, then location, in that order</li>
+            <li>Legibility: price and phone number checked at small sizes</li>
+            <li>Consistency: one green palette and one type family across the panels</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case">
+        <img src="johnny-foods.jpg" alt="Johnny Foods burger promotion">
+        <div>
+          <h3>Johnny Foods promotion</h3>
+          <p class="meta">Food &middot; Social promotion</p>
+          <p>The product photo carries the layout. The headline sits behind it, and the price sits on a contrasting red block, so the offer stays readable while the burger stays the focal point.</p>
+          <ul>
+            <li>Focal point: product photo kept clear of text</li>
+            <li>Offer: price and call to action on one contrasting block</li>
+            <li>Contact: phone, social handle and website in one footer bar</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <p class="label">Services</p>
+    <h2>What I can do for your team</h2>
+    <p class="sub">Review and direction for AI-generated design, from one asset to a full campaign set.</p>
+    <div class="services">
+      <div class="service">
+        <div class="num">01</div>
+        <h3>AI output review</h3>
+        <p>Find errors in generated images, video and copy, with clear notes on what to fix and why.</p>
+      </div>
+      <div class="service">
+        <div class="num">02</div>
+        <h3>Art direction for AI work</h3>
+        <p>Set the visual standard, write prompts that hold it, and keep a full set consistent in style.</p>
+      </div>
+      <div class="service">
+        <div class="num">03</div>
+        <h3>Multi-format delivery</h3>
+        <p>Clean, named and versioned files in the formats each channel needs, delivered on deadline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="label">Process</p>
+    <h2>How a review works</h2>
+    <p class="sub">A repeatable method, so detection is consistent across every asset.</p>
+    <div class="process">
+      <div><b>Brief and standard</b><span>Confirm the brief, guidelines and what good looks like.</span></div>
+      <div><b>Detect</b><span>Check each output for accuracy, artifacts and consistency.</span></div>
+      <div><b>Document</b><span>Log each failure with a clear reason and a fix.</span></div>
+      <div><b>Verify</b><span>Re-check revised work before anything is delivered.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="label" style="color:#9fb4ff">Contact</p>
+        <h2>Let's talk about your next review</h2>
+        <p>Based in Lagos, Nigeria and working remotely (West Africa Time, UTC+1). Send a brief or a set of outputs and I will reply with what I would check first.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:jmarketinx@gmail.com">jmarketinx@gmail.com<small>Email</small></a>
+        <a href="tel:+2348065966475">+234 806 596 6475<small>Phone and WhatsApp</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Joseph Akintayo &middot; Lagos, Nigeria (Remote)</span>
+    <span>AI Design Detection &middot; Video &middot; Annotation</span>
+  </div>
+</footer>
+
+</body>
+</html>
